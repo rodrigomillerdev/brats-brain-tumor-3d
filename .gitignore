@@ -1,0 +1,33 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Dados (baixados pelo notebook; não redistribuir o dataset)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.nii
+*.nii.gz
+*.dcm
+
+# Site
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+.netlify/
+
+# Credenciais
+kaggle.json
+.kaggle/
+.env
+.env.*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

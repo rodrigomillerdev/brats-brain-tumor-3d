@@ -1,0 +1,10 @@
+# Deploy do site (pasta web/) no Netlify.
+# Cabeçalhos e redirecionamentos ficam em web/public/_headers e _redirects,
+# que vão para o dist e valem também no deploy arrastando a pasta.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

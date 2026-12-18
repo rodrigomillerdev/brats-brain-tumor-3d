@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Tinta (fundos) */
+  --color-ink-950: #07090b;
+  --color-ink-900: #0c0f12;
+  --color-ink-800: #141920;
+
+  /* Osso (texto) */
+  --color-bone-50: #f3f1ea;
+  --color-bone-100: #e4e1d8;
+  --color-bone-200: #cfccc2;
+  --color-bone-300: #b3b0a6;
+  --color-bone-400: #8f8c83;
+  --color-bone-500: #6f6c65;
+  --color-bone-600: #4e4c47;
+
+  /* Acentos */
+  --color-signal: #8ef0c8;
+  --color-coral: #ff7a59;
+  --color-line: rgb(255 255 255 / 0.08);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-950);
+    color: var(--color-bone-100);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: rgb(142 240 200 / 0.3);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Grade fina do hero, esmaecendo para as bordas */
+/* Halo do bento que segue o cursor (variáveis --mx/--my vêm do pointermove) */
+.bento-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(142 240 200 / 0.07), transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+.bento-glow:hover::before {
+  opacity: 1;
+}
+
+/* Slider: trilho preenchido até --fill, polegar com anel de foco */
+.range {
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--fill), rgb(255 255 255 / 0.1) var(--fill));
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--fill), rgb(255 255 255 / 0.1) var(--fill));
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-bone-50);
+  box-shadow: 0 0 0 4px rgb(7 9 11 / 0.9);
+  transition: transform 150ms ease-out;
+}
+.range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-bone-50);
+  box-shadow: 0 0 0 4px rgb(7 9 11 / 0.9);
+}
+.range:hover::-webkit-slider-thumb,
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(7 9 11 / 0.9), 0 0 0 6px var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

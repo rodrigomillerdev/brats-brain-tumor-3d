@@ -1,0 +1,6 @@
+# Volumes e malhas exportados pelo Notebook 1 para o site
+*.bin binary
+# Widgets HTML gerados pelos notebooks não entram nas estatísticas de linguagem
+notebooks/figs/** linguist-generated
+# Notebooks contam como Jupyter, normalização de fim de linha
+*.ipynb text eol=lf
