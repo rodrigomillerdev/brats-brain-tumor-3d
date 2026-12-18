@@ -4,7 +4,7 @@ Uma ressonância real de glioma (BraTS 2020), processada de ponta a ponta num Ju
 
 **[Ver o site →](https://braintumorbrats.netlify.app)** · **[Abrir o laboratório 3D →](https://braintumorbrats.netlify.app/estudio)**
 
-![Cérebro 3D com o tumor destacado girando no site](docs/img/brats_hero.gif)
+![Cérebro 3D com o tumor destacado dando uma volta completa no site](docs/media/cerebro.webp)
 
 `Python` · `nibabel` · `pydicom` · `SimpleITK` · `scikit-image` · `React` · `Three.js` · `GSAP` · `Tailwind`
 
@@ -29,18 +29,37 @@ O notebook [`01_rm_nifti_dicom_topografia_3d.ipynb`](notebooks/01_rm_nifti_dicom
 
 A ordem dos filtros muda o resultado. Equalizar o contraste antes de segmentar derruba o Dice, e as bordas em que os filtros discordam aparecem muito mais na fronteira do tumor que no tecido homogêneo. As fronteiras entre tecidos sadios também são contestadas (41,5 %), então a divergência indica uma leitura difícil, não a presença de lesão.
 
+### Segmentação do tumor
+
+As três sub-regiões anotadas no BraTS, percorrendo as fatias axial, coronal e sagital do volume real.
+
+![Fatias axial, coronal e sagital com edema, tumor realçante e necrose destacados](docs/media/segmentacao.webp)
+
+### Filtros e mapas
+
+A mesma fatia passando pelos filtros do notebook, até o mapa de divergência, com o contorno do tumor sobreposto nos mapas.
+
+![Fatia axial passando pelos filtros, do original ao mapa de divergência](docs/media/filtros.webp)
+
+<details>
+<summary>Figura estática do consenso e da divergência</summary>
+
 ![Consenso e divergência entre filtros](docs/img/p01_divergencia.png)
+
+</details>
 
 ## Laboratório 3D
 
 Renderização volumétrica no navegador com Three.js. Você pode abrir os dados do notebook ou qualquer `.nii` ou pasta DICOM do seu computador, e nada sai da sua máquina.
 
-![Alternando entre os cortes ortogonal, oblíquo, caixa, keyhole e octante](docs/img/brats_laboratorio.gif)
+![Laboratório 3D alternando entre os cortes ortogonal, oblíquo, caixa, keyhole e octante](docs/media/laboratorio.webp)
 
 - 5 tipos de corte (ortogonal, oblíquo, caixa, keyhole e octante), com tampa colorida na face cortada.
 - 9 filtros 3D (gaussiano, mediana, Perona-Malik, unsharp, Sobel, LoG, Otsu, gama e equalização) rodando num Web Worker, além de mapas de cor e janelamento.
 - Fatias axial, coronal e sagital sincronizadas com a mira.
 - Malhas do tumor por sub-região e exportação em PNG.
+
+Vídeos em MP4: [cérebro](docs/media/cerebro.mp4) · [segmentação](docs/media/segmentacao.mp4) · [filtros](docs/media/filtros.mp4) · [laboratório 3D](docs/media/laboratorio.mp4)
 
 | O projeto | Visualizador de filtros |
 |---|---|
@@ -76,7 +95,7 @@ npm run dev        # site em http://localhost:5173 e laboratório em /estudio.ht
 
 ```
 notebooks/   notebook do projeto (gerado por tools/build_nb01.py)
-docs/        imagens do README e figuras exportadas pelo notebook
+docs/        imagens, vídeos do README e figuras exportadas pelo notebook
 web/         site e laboratório 3D (Vite + React + Three.js)
 web/public/data/p01/   volumes e malhas exportados pelo notebook
 ```
